@@ -1,4 +1,4 @@
-export const SHOWCASE_HEADER = "#071422";
+export const SHOWCASE_HEADER = "#f4f7fa";
 
 export const START_ROUTES: Record<string, string> = {
   lumi: "/lumi",
