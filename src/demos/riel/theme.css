@@ -1,0 +1,111 @@
+.demo-riel {
+--font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", "Times New Roman", serif;
+
+  --color-graphite: #161513;
+  --color-graphite-2: #221f1c;
+  --color-sand: #e4d3bf;
+  --color-sand-2: #cbb79e;
+  --color-cream: #f3ece3;
+  --color-ink: #161513;
+  --color-muted: #8a8176;
+  --color-line: #3a3732;
+  --color-gold: #c4a36a;
+  --color-ok: #3d5c4a;
+  --color-danger: #8f2d2d;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 6px;
+}
+
+
+@layer base {
+
+.demo-riel {
+-webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: dark;
+}
+
+.demo-riel {
+min-height: 100%;
+    background: var(--color-graphite);
+    color: var(--color-sand);
+}
+
+.demo-riel {
+font-family: var(--font-sans);
+    background: var(--color-graphite);
+}
+
+.demo-riel button:not(:disabled), .demo-riel [role="button"]:not(:disabled) {
+cursor: pointer;
+}
+
+.demo-riel h1, .demo-riel h2, .demo-riel h3 {
+text-wrap: balance;
+    font-family: var(--font-display);
+    font-feature-settings: "ss01";
+}
+
+.demo-riel p {
+text-wrap: pretty;
+}
+
+.demo-riel img.listing-photo {
+outline: 1px solid rgba(228, 211, 191, 0.12);
+    outline-offset: -1px;
+}
+
+.demo-riel input[type="date"] {
+color-scheme: dark;
+}
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+.demo-riel *, .demo-riel *::before, .demo-riel *::after {
+animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+}
+
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.demo-riel .rise-in {
+animation: rise-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.demo-riel .rise-in-2 {
+animation: rise-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+}
+
+.demo-riel .rise-in-3 {
+animation: rise-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 170ms both;
+}
+
+.demo-riel .rise-in-4 {
+animation: rise-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 250ms both;
+}
+
+.demo-riel .gold-rule {
+width: 2rem;
+  height: 1px;
+  background: var(--color-gold);
+}
+

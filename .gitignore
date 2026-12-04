@@ -1,0 +1,14 @@
+node_modules
+dist
+.output
+.vercel
+.nitro
+.env
+.env.local
+.env.*.local
+.data
+*.log
+pglite.data
+.pglite
+.DS_Store
+*.tsbuildinfo
