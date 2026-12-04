@@ -22,7 +22,12 @@ export function TelegramBridge() {
 
   useEffect(() => {
     const tg = window.Telegram?.WebApp;
-    if (!tg || pathname !== "/") return;
+    const onShowcase =
+      pathname === "/" ||
+      pathname.startsWith("/demo") ||
+      pathname.startsWith("/lead") ||
+      pathname.startsWith("/solutions");
+    if (!tg || !onShowcase) return;
     try {
       tg.setHeaderColor?.(SHOWCASE_HEADER);
       tg.setBackgroundColor?.(SHOWCASE_HEADER);

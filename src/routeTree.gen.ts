@@ -12,8 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AromaRouteImport } from './routes/aroma'
 import { Route as BloomRouteImport } from './routes/bloom'
+import { Route as DemoRouteImport } from './routes/demo'
 import { Route as DentRouteImport } from './routes/dent'
 import { Route as ForgeRouteImport } from './routes/forge'
+import { Route as LeadRouteImport } from './routes/lead'
 import { Route as LumiRouteImport } from './routes/lumi'
 import { Route as RelaxRouteImport } from './routes/relax'
 import { Route as RielRouteImport } from './routes/riel'
@@ -47,6 +49,8 @@ import { Route as RielRequestRouteImport } from './routes/riel/request'
 import { Route as RielThanksRouteImport } from './routes/riel/thanks'
 import { Route as SaffronIndexRouteImport } from './routes/saffron/index'
 import { Route as SaffronAdminRouteImport } from './routes/saffron/admin'
+import { Route as SolutionsIndexRouteImport } from './routes/solutions/index'
+import { Route as SolutionsSlugRouteImport } from './routes/solutions/$slug'
 import { Route as ApiTelegramWebhookRouteImport } from './routes/api/telegram/webhook'
 import { Route as AromaAdminIndexRouteImport } from './routes/aroma/admin.index'
 import { Route as AromaAdminProductsRouteImport } from './routes/aroma/admin.products'
@@ -92,6 +96,11 @@ const BloomRoute = BloomRouteImport.update({
   path: '/bloom',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DemoRoute = DemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DentRoute = DentRouteImport.update({
   id: '/dent',
   path: '/dent',
@@ -100,6 +109,11 @@ const DentRoute = DentRouteImport.update({
 const ForgeRoute = ForgeRouteImport.update({
   id: '/forge',
   path: '/forge',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LeadRoute = LeadRouteImport.update({
+  id: '/lead',
+  path: '/lead',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LumiRoute = LumiRouteImport.update({
@@ -267,6 +281,16 @@ const SaffronAdminRoute = SaffronAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => SaffronRoute,
 } as any)
+const SolutionsIndexRoute = SolutionsIndexRouteImport.update({
+  id: '/solutions/',
+  path: '/solutions/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolutionsSlugRoute = SolutionsSlugRouteImport.update({
+  id: '/solutions/$slug',
+  path: '/solutions/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiTelegramWebhookRoute = ApiTelegramWebhookRouteImport.update({
   id: '/api/telegram/webhook',
   path: '/api/telegram/webhook',
@@ -417,8 +441,10 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aroma': typeof AromaRouteWithChildren
   '/bloom': typeof BloomRouteWithChildren
+  '/demo': typeof DemoRoute
   '/dent': typeof DentRouteWithChildren
   '/forge': typeof ForgeRouteWithChildren
+  '/lead': typeof LeadRoute
   '/lumi': typeof LumiRouteWithChildren
   '/relax': typeof RelaxRouteWithChildren
   '/riel': typeof RielRouteWithChildren
@@ -444,6 +470,7 @@ export interface FileRoutesByFullPath {
   '/riel/request': typeof RielRequestRoute
   '/riel/thanks': typeof RielThanksRoute
   '/saffron/admin': typeof SaffronAdminRoute
+  '/solutions/$slug': typeof SolutionsSlugRoute
   '/aroma/': typeof AromaIndexRoute
   '/bloom/': typeof BloomIndexRoute
   '/dent/': typeof DentIndexRoute
@@ -452,6 +479,7 @@ export interface FileRoutesByFullPath {
   '/relax/': typeof RelaxIndexRoute
   '/riel/': typeof RielIndexRoute
   '/saffron/': typeof SaffronIndexRoute
+  '/solutions/': typeof SolutionsIndexRoute
   '/api/telegram/webhook': typeof ApiTelegramWebhookRoute
   '/aroma/admin/products': typeof AromaAdminProductsRouteWithChildren
   '/aroma/product/$id': typeof AromaProductIdRoute
@@ -484,6 +512,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/demo': typeof DemoRoute
+  '/lead': typeof LeadRoute
   '/api/lead': typeof ApiLeadRoute
   '/aroma/cart': typeof AromaCartRoute
   '/aroma/checkout': typeof AromaCheckoutRoute
@@ -501,6 +531,7 @@ export interface FileRoutesByTo {
   '/riel/request': typeof RielRequestRoute
   '/riel/thanks': typeof RielThanksRoute
   '/saffron/admin': typeof SaffronAdminRoute
+  '/solutions/$slug': typeof SolutionsSlugRoute
   '/aroma': typeof AromaIndexRoute
   '/bloom': typeof BloomIndexRoute
   '/dent': typeof DentIndexRoute
@@ -509,6 +540,7 @@ export interface FileRoutesByTo {
   '/relax': typeof RelaxIndexRoute
   '/riel': typeof RielIndexRoute
   '/saffron': typeof SaffronIndexRoute
+  '/solutions': typeof SolutionsIndexRoute
   '/api/telegram/webhook': typeof ApiTelegramWebhookRoute
   '/aroma/product/$id': typeof AromaProductIdRoute
   '/aroma/success/$orderId': typeof AromaSuccessOrderIdRoute
@@ -543,8 +575,10 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/aroma': typeof AromaRouteWithChildren
   '/bloom': typeof BloomRouteWithChildren
+  '/demo': typeof DemoRoute
   '/dent': typeof DentRouteWithChildren
   '/forge': typeof ForgeRouteWithChildren
+  '/lead': typeof LeadRoute
   '/lumi': typeof LumiRouteWithChildren
   '/relax': typeof RelaxRouteWithChildren
   '/riel': typeof RielRouteWithChildren
@@ -570,6 +604,7 @@ export interface FileRoutesById {
   '/riel/request': typeof RielRequestRoute
   '/riel/thanks': typeof RielThanksRoute
   '/saffron/admin': typeof SaffronAdminRoute
+  '/solutions/$slug': typeof SolutionsSlugRoute
   '/aroma/': typeof AromaIndexRoute
   '/bloom/': typeof BloomIndexRoute
   '/dent/': typeof DentIndexRoute
@@ -578,6 +613,7 @@ export interface FileRoutesById {
   '/relax/': typeof RelaxIndexRoute
   '/riel/': typeof RielIndexRoute
   '/saffron/': typeof SaffronIndexRoute
+  '/solutions/': typeof SolutionsIndexRoute
   '/api/telegram/webhook': typeof ApiTelegramWebhookRoute
   '/aroma/admin/products': typeof AromaAdminProductsRouteWithChildren
   '/aroma/product/$id': typeof AromaProductIdRoute
@@ -614,8 +650,10 @@ export interface FileRouteTypes {
     | '/'
     | '/aroma'
     | '/bloom'
+    | '/demo'
     | '/dent'
     | '/forge'
+    | '/lead'
     | '/lumi'
     | '/relax'
     | '/riel'
@@ -641,6 +679,7 @@ export interface FileRouteTypes {
     | '/riel/request'
     | '/riel/thanks'
     | '/saffron/admin'
+    | '/solutions/$slug'
     | '/aroma/'
     | '/bloom/'
     | '/dent/'
@@ -649,6 +688,7 @@ export interface FileRouteTypes {
     | '/relax/'
     | '/riel/'
     | '/saffron/'
+    | '/solutions/'
     | '/api/telegram/webhook'
     | '/aroma/admin/products'
     | '/aroma/product/$id'
@@ -681,6 +721,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/demo'
+    | '/lead'
     | '/api/lead'
     | '/aroma/cart'
     | '/aroma/checkout'
@@ -698,6 +740,7 @@ export interface FileRouteTypes {
     | '/riel/request'
     | '/riel/thanks'
     | '/saffron/admin'
+    | '/solutions/$slug'
     | '/aroma'
     | '/bloom'
     | '/dent'
@@ -706,6 +749,7 @@ export interface FileRouteTypes {
     | '/relax'
     | '/riel'
     | '/saffron'
+    | '/solutions'
     | '/api/telegram/webhook'
     | '/aroma/product/$id'
     | '/aroma/success/$orderId'
@@ -739,8 +783,10 @@ export interface FileRouteTypes {
     | '/'
     | '/aroma'
     | '/bloom'
+    | '/demo'
     | '/dent'
     | '/forge'
+    | '/lead'
     | '/lumi'
     | '/relax'
     | '/riel'
@@ -766,6 +812,7 @@ export interface FileRouteTypes {
     | '/riel/request'
     | '/riel/thanks'
     | '/saffron/admin'
+    | '/solutions/$slug'
     | '/aroma/'
     | '/bloom/'
     | '/dent/'
@@ -774,6 +821,7 @@ export interface FileRouteTypes {
     | '/relax/'
     | '/riel/'
     | '/saffron/'
+    | '/solutions/'
     | '/api/telegram/webhook'
     | '/aroma/admin/products'
     | '/aroma/product/$id'
@@ -809,13 +857,17 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AromaRoute: typeof AromaRouteWithChildren
   BloomRoute: typeof BloomRouteWithChildren
+  DemoRoute: typeof DemoRoute
   DentRoute: typeof DentRouteWithChildren
   ForgeRoute: typeof ForgeRouteWithChildren
+  LeadRoute: typeof LeadRoute
   LumiRoute: typeof LumiRouteWithChildren
   RelaxRoute: typeof RelaxRouteWithChildren
   RielRoute: typeof RielRouteWithChildren
   SaffronRoute: typeof SaffronRouteWithChildren
   ApiLeadRoute: typeof ApiLeadRoute
+  SolutionsSlugRoute: typeof SolutionsSlugRoute
+  SolutionsIndexRoute: typeof SolutionsIndexRoute
   ApiTelegramWebhookRoute: typeof ApiTelegramWebhookRoute
 }
 
@@ -842,6 +894,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BloomRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dent': {
       id: '/dent'
       path: '/dent'
@@ -854,6 +913,13 @@ declare module '@tanstack/react-router' {
       path: '/forge'
       fullPath: '/forge'
       preLoaderRoute: typeof ForgeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lead': {
+      id: '/lead'
+      path: '/lead'
+      fullPath: '/lead'
+      preLoaderRoute: typeof LeadRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lumi': {
@@ -1086,6 +1152,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/saffron/admin'
       preLoaderRoute: typeof SaffronAdminRouteImport
       parentRoute: typeof SaffronRoute
+    }
+    '/solutions/': {
+      id: '/solutions/'
+      path: '/solutions'
+      fullPath: '/solutions/'
+      preLoaderRoute: typeof SolutionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solutions/$slug': {
+      id: '/solutions/$slug'
+      path: '/solutions/$slug'
+      fullPath: '/solutions/$slug'
+      preLoaderRoute: typeof SolutionsSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/telegram/webhook': {
       id: '/api/telegram/webhook'
@@ -1523,13 +1603,17 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AromaRoute: AromaRouteWithChildren,
   BloomRoute: BloomRouteWithChildren,
+  DemoRoute: DemoRoute,
   DentRoute: DentRouteWithChildren,
   ForgeRoute: ForgeRouteWithChildren,
+  LeadRoute: LeadRoute,
   LumiRoute: LumiRouteWithChildren,
   RelaxRoute: RelaxRouteWithChildren,
   RielRoute: RielRouteWithChildren,
   SaffronRoute: SaffronRouteWithChildren,
   ApiLeadRoute: ApiLeadRoute,
+  SolutionsSlugRoute: SolutionsSlugRoute,
+  SolutionsIndexRoute: SolutionsIndexRoute,
   ApiTelegramWebhookRoute: ApiTelegramWebhookRoute,
 }
 export const routeTree = rootRouteImport

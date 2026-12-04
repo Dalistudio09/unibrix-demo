@@ -1,6 +1,5 @@
-import { useNavigate, useRouterState } from "@tanstack/react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
-import { openUnibrixChat } from "@/lib/telegram/sdk";
 
 export function DemoFrame({
   slug,
@@ -36,9 +35,9 @@ export function DemoFrame({
 
   return (
     <div className={`demo-${slug} min-h-dvh`}>
-      <a className="unibrix-cta" href="https://t.me/unibrix" onClick={openUnibrixChat}>
+      <Link to="/lead" className="unibrix-cta">
         Хочу такое для своего бизнеса
-      </a>
+      </Link>
       {children}
     </div>
   );

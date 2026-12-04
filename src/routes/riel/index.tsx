@@ -26,7 +26,7 @@ function HomePage() {
       <section className="relative">
         <div className="relative aspect-[4/5] max-h-[70dvh] overflow-hidden">
           <img
-            src="/demos/riel/listings/demos/riel/hero.jpg"
+            src="/demos/riel/listings/hero.jpg"
             alt=""
             className="listing-photo h-full w-full object-cover"
           />

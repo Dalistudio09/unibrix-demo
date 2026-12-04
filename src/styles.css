@@ -10,50 +10,56 @@
 @import "./demos/riel/theme.css";
 
 @theme {
-  --font-display: "Fraunces", "Times New Roman", serif;
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --color-bg: #071422;
-  --color-bg-warm: #0b1b30;
-  --color-surface: #0e1c33;
-  --color-surface-2: #132743;
-  --color-ink: #f4f8ff;
-  --color-muted: #93a4bd;
-  --color-faint: #6d7f99;
-  --color-line: #1e3a5c;
+  --font-display: "Unbounded", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", "Noto Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: #f4f7fa;
+  --color-bg-warm: #eef3f8;
+  --color-surface: #ffffff;
+  --color-surface-2: #f1f5f8;
+  --color-ink: #202828;
+  --color-ink-fg: #f7fafc;
+  --color-muted: #5c6b73;
+  --color-faint: #8aa0ab;
+  --color-line: #e3e8ee;
+  --color-tint: #e7f4fe;
+  --color-chip: #f1f5f8;
   --color-rose: #b88984;
   --color-rose-deep: #9a6e69;
   --color-rose-soft: #e8d4d0;
   --color-on-rose: #fbf7f2;
   --color-cream: #f4f8ff;
-  --color-success: #6f8f78;
-  --color-danger: #a45b55;
-  --radius-sm: 10px;
+  --color-success: #1aa35a;
+  --color-danger: #e53935;
+  --color-destructive: #e53935;
+  --radius-sm: 8px;
   --radius-md: 14px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
-  --shadow-card: 0px 0px 0px 1px rgba(58, 47, 44, 0.06),
-    0px 1px 2px -1px rgba(58, 47, 44, 0.06),
-    0px 8px 24px -12px rgba(58, 47, 44, 0.12);
-  --shadow-card-hover: 0px 0px 0px 1px rgba(58, 47, 44, 0.08),
-    0px 1px 2px -1px rgba(58, 47, 44, 0.08),
-    0px 10px 28px -12px rgba(58, 47, 44, 0.16);
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --shadow-card:
+    0 0 0 1px rgb(16 24 40 / 0.04), 0 1px 2px rgb(16 24 40 / 0.04),
+    0 8px 24px rgb(16 24 40 / 0.06);
+  --shadow-card-hover:
+    0 0 0 1px rgb(16 24 40 / 0.06), 0 2px 4px rgb(16 24 40 / 0.05),
+    0 12px 28px rgb(16 24 40 / 0.08);
+  --shadow-nav: 0 -1px 0 rgb(16 24 40 / 0.04), 0 -8px 24px rgb(16 24 40 / 0.04);
   --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-quick: 150ms;
   --motion-fast: 250ms;
   --motion-slow: 400ms;
-  --color-fg: #f4f8ff;
-  --color-accent: #3ec5ff;
-  --color-accent-fg: #041018;
+  --color-fg: #202828;
+  --color-primary: #0090f8;
+  --color-primary-fg: #ffffff;
+  --color-accent: #0090f8;
+  --color-accent-fg: #ffffff;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --color-saffron: #c47a3a;
   --color-saffron-deep: #a35f2a;
   --color-saffron-soft: #ebd4bc;
   --color-on-saffron: #fbf6ee;
   --color-subtle: #7d90a8;
-  --color-primary: #3ec5ff;
-  --color-primary-fg: #041018;
+  --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   --color-primary-hover: #24585f;
-  --color-border: #1e3a5c;
+  --color-border: #e3e8ee;
   --color-danger-soft: #f6e8e6;
   --color-warn: #8f6a32;
   --color-warn-soft: #f4ead8;
@@ -100,8 +106,8 @@
   html,
   body {
     min-height: 100dvh;
-    background: #071422;
-    color: #f4f8ff;
+    background: #f4f7fa;
+    color: #202828;
     font-family: var(--font-sans);
   }
 
@@ -109,6 +115,26 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+}
+
+.field {
+  height: 3rem;
+  width: 100%;
+  border-radius: 0.5rem;
+  background: #fff;
+  padding-inline: 1rem;
+  font-size: 16px;
+  color: #202828;
+  box-shadow: var(--shadow-card);
+  outline: none;
+}
+
+.field:focus-visible {
+  box-shadow: 0 0 0 2px rgb(0 144 248 / 0.35);
+}
+
+.field:disabled {
+  opacity: 0.5;
 }
 
 .unibrix-cta {
@@ -120,18 +146,46 @@
   justify-content: center;
   min-height: 44px;
   padding: 0.55rem 1rem;
-  background: #071422;
-  color: #f4f8ff;
+  background: #ffffff;
+  color: #0090f8;
   font-family: Manrope, ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.84rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-size: 0.9rem;
+  font-weight: 700;
   text-align: center;
   text-decoration: none;
-  border-bottom: 1px solid rgba(62, 197, 255, 0.45);
-  box-shadow: 0 8px 24px -18px rgba(62, 197, 255, 0.9);
+  border-bottom: 1px solid #e3e8ee;
 }
 
 .unibrix-cta:hover {
-  color: #3ec5ff;
+  background: #e7f4fe;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise-in {
+  animation: rise-in 420ms var(--ease-out-smooth) both;
+}
+
+.rise-in-1 { animation-delay: 40ms; }
+.rise-in-2 { animation-delay: 90ms; }
+.rise-in-3 { animation-delay: 140ms; }
+.rise-in-4 { animation-delay: 190ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in,
+  .rise-in-1,
+  .rise-in-2,
+  .rise-in-3,
+  .rise-in-4 {
+    animation: none;
+  }
 }
