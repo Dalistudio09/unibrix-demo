@@ -1,0 +1,89 @@
+.demo-bloom {
+--color-bg: #f6f1ea;
+  --color-surface: #fffbf7;
+  --color-fg: #2b241f;
+  --color-muted: #7a6e64;
+  --color-subtle: #a3988e;
+  --color-primary: #3d8b74;
+  --color-primary-fg: #f6f1ea;
+  --color-rose: #c45c6a;
+  --color-rose-fg: #fffbf7;
+  --color-border: #e6ddd4;
+  --color-banner: #31463c;
+  --color-banner-fg: #f6f1ea;
+  --color-ok: #3d8b74;
+  --color-warn: #b4533a;
+
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", "Times New Roman", serif;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+
+  --shadow-border:
+    0px 0px 0px 1px rgba(43, 36, 31, 0.06),
+    0px 1px 2px -1px rgba(43, 36, 31, 0.06),
+    0px 2px 4px 0px rgba(43, 36, 31, 0.04);
+  --shadow-border-hover:
+    0px 0px 0px 1px rgba(43, 36, 31, 0.08),
+    0px 1px 2px -1px rgba(43, 36, 31, 0.08),
+    0px 2px 4px 0px rgba(43, 36, 31, 0.06);
+
+  --motion-stagger: 40ms;
+  --motion-micro: 80ms;
+  --motion-quick: 150ms;
+  --motion-fast: 250ms;
+  --motion-medium: 350ms;
+  --motion-slow: 400ms;
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-scale-press: 0.98;
+  --motion-y-base: 8px;
+}
+
+
+@layer base {
+
+.demo-bloom {
+-webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--color-bg);
+    color: var(--color-fg);
+}
+
+.demo-bloom {
+font-family: var(--font-sans);
+    background: var(--color-bg);
+    color: var(--color-fg);
+    min-height: 100dvh;
+    min-height: var(--tg-viewport-stable-height, 100dvh);
+}
+
+.demo-bloom button:not(:disabled), .demo-bloom [role="button"]:not(:disabled) {
+cursor: pointer;
+}
+
+.demo-bloom h1, .demo-bloom h2, .demo-bloom h3 {
+text-wrap: balance;
+    font-family: var(--font-display);
+}
+
+.demo-bloom p {
+text-wrap: pretty;
+}
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+.demo-bloom *, .demo-bloom *::before, .demo-bloom *::after {
+animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+}
+
+}
+

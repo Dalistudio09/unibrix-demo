@@ -1,0 +1,78 @@
+.demo-aroma {
+--color-bg: #100e0c;
+  --color-surface: #1a1714;
+  --color-elevated: #241f1b;
+  --color-fg: #f4ede4;
+  --color-muted: #b7a99a;
+  --color-subtle: #8a7e72;
+  --color-accent: #e8d5c4;
+  --color-accent-fg: #161310;
+  --color-border: #3a342e;
+  --color-danger: #c45c4a;
+  --color-success: #7d9a78;
+
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", "Times New Roman", serif;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+
+  --shadow-border: 0 0 0 1px rgb(244 237 228 / 0.08);
+  --aspect-portrait: 3 / 4;
+}
+
+
+@layer base {
+
+.demo-aroma {
+-webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--color-bg);
+    color: var(--color-fg);
+}
+
+.demo-aroma {
+min-height: 100dvh;
+    background-color: var(--color-bg);
+    background-image: linear-gradient(180deg, #161310 0%, #100e0c 32%);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+}
+
+.demo-aroma h1, .demo-aroma h2, .demo-aroma h3 {
+font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.03em;
+}
+
+.demo-aroma p {
+text-wrap: pretty;
+}
+
+.demo-aroma button:not(:disabled), .demo-aroma [role="button"]:not(:disabled) {
+cursor: pointer;
+}
+
+.demo-aroma input, .demo-aroma textarea, .demo-aroma select {
+font: inherit;
+}
+
+.demo-aroma img {
+outline: 1px solid rgb(244 237 228 / 0.08);
+    outline-offset: -1px;
+}
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+.demo-aroma *, .demo-aroma *::before, .demo-aroma *::after {
+animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+}
+
+}
+
