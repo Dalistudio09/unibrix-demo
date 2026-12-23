@@ -1,11 +1,9 @@
-import { useNavigate, useRouterState } from "@tanstack/react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
-import { openUnibrixChat } from "@/lib/telegram/sdk";
 
 export function DemoFrame({
   slug,
   children,
-  telegramBack = false,
 }: {
   slug: string;
   children: ReactNode;
@@ -15,7 +13,6 @@ export function DemoFrame({
   const pathname = useRouterState({ select: (state) => state.location.pathname });
 
   useEffect(() => {
-    if (!telegramBack) return;
     const back = window.Telegram?.WebApp?.BackButton;
     if (!back) return;
     const atHome = pathname === `/${slug}` || pathname === `/${slug}/`;
@@ -32,13 +29,13 @@ export function DemoFrame({
       back.offClick(go);
       back.hide();
     };
-  }, [navigate, pathname, slug, telegramBack]);
+  }, [navigate, pathname, slug]);
 
   return (
     <div className={`demo-${slug} min-h-dvh`}>
-      <a className="unibrix-cta" href="https://t.me/unibrix" onClick={openUnibrixChat}>
-        Хочу такое для своего бизнеса
-      </a>
+      <Link to="/" className="unibrix-cta">
+        Unibrix · на витрину
+      </Link>
       {children}
     </div>
   );

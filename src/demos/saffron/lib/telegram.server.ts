@@ -206,7 +206,7 @@ export async function sendStartMessage(chatId: number, origin: string) {
     : webAppUrl();
   const appUrl = httpsOrigin;
   const markup = orderKeyboard(appUrl);
-  const photoUrl = appUrl ? `${appUrl}/demos/saffron/images/demos/saffron/hero.jpg` : "";
+  const photoUrl = appUrl ? `${appUrl}/demos/saffron/images/hero.jpg` : "";
   if (photoUrl) {
     const photoResult = await telegramCall("sendPhoto", {
       chat_id: chatId,
@@ -232,7 +232,7 @@ async function sendLocalHeroPhoto(
   const token = getBotToken();
   if (!token) return false;
   try {
-    const bytes = readFileSync(join(process.cwd(), "public/demos/saffron/images/demos/saffron/hero.jpg"));
+    const bytes = readFileSync(join(process.cwd(), "public/demos/saffron/images/hero.jpg"));
     const form = new FormData();
     form.set("chat_id", String(chatId));
     form.set("caption", startCaption);

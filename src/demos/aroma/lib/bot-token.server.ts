@@ -17,13 +17,5 @@ export function isPublicHttpsOrigin(origin: string): boolean {
 }
 
 export function canUseTelegramWebhook(origin: string): boolean {
-  if (!isPublicHttpsOrigin(origin)) return false;
-  try {
-    const host = new URL(origin).hostname.toLowerCase();
-    if (host === "grok.com" || host.endsWith(".grok.com")) return false;
-    if (host === "grok-sandbox.com" || host.endsWith(".grok-sandbox.com")) return false;
-    return true;
-  } catch {
-    return false;
-  }
+  return isPublicHttpsOrigin(origin);
 }

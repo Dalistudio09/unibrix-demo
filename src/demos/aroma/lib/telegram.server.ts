@@ -9,7 +9,7 @@ import {
 import { formatTenge } from "./format";
 import type { Order } from "./types";
 
-const ORIGIN_FILE = join(process.cwd(), ".grok/telegram-webapp-url");
+const ORIGIN_FILE = join(process.cwd(), ".data/telegram-webapp-url");
 
 const globalRef = globalThis as typeof globalThis & {
   __aromaPublicOrigin__?: string

@@ -607,7 +607,7 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
-export const HERO_IMAGE = "/demos/saffron/images/demos/saffron/hero.jpg";
+export const HERO_IMAGE = "/demos/saffron/images/hero.jpg";
 
 export const ORDER_STATUSES = [
   { id: "new", label: "новый" },

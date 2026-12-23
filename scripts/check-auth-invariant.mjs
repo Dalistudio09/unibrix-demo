@@ -27,7 +27,7 @@ import { isMainModule, mergeAppEnv, projectRoot, readAppEnv } from "./with-app-e
 
 const DEFAULT_DEV_URL = "http://127.0.0.1:8080";
 
-/** The predicate `src/lib/auth/{client,server}.ts` apply to the flag. */
+/** Sign-in stays off only when the flag is the string "false". */
 export function authEnabledFromEnvValue(value) {
   return value !== "false";
 }
@@ -56,7 +56,7 @@ export function compareAuthInvariant({ devAuthEnabled, buildAuthEnabled }) {
       `[auth-invariant] dev server has sign-in ${label(devAuthEnabled)} but the next ` +
       `build has it ${label(buildAuthEnabled)}. Start the app with \`npm run dev\` — ` +
       "invoking vite directly skips scripts/with-app-env.mjs, so the dev server and " +
-      "the built output resolve .grok/app-env.json differently.",
+      "the built output resolve .app-work/app-env.json differently.",
   };
 }
 
