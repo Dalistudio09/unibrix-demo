@@ -4,7 +4,6 @@ import { useEffect, type ReactNode } from "react";
 export function DemoFrame({
   slug,
   children,
-  telegramBack = false,
 }: {
   slug: string;
   children: ReactNode;
@@ -14,7 +13,6 @@ export function DemoFrame({
   const pathname = useRouterState({ select: (state) => state.location.pathname });
 
   useEffect(() => {
-    if (!telegramBack) return;
     const back = window.Telegram?.WebApp?.BackButton;
     if (!back) return;
     const atHome = pathname === `/${slug}` || pathname === `/${slug}/`;
@@ -31,12 +29,12 @@ export function DemoFrame({
       back.offClick(go);
       back.hide();
     };
-  }, [navigate, pathname, slug, telegramBack]);
+  }, [navigate, pathname, slug]);
 
   return (
     <div className={`demo-${slug} min-h-dvh`}>
-      <Link to="/lead" className="unibrix-cta">
-        Хочу такое для своего бизнеса
+      <Link to="/" className="unibrix-cta">
+        Unibrix · на витрину
       </Link>
       {children}
     </div>

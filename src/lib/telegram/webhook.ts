@@ -1,7 +1,8 @@
 import { getBotToken, getWebAppUrl } from "./env";
 
-const START_TEXT = "Попробуйте готовые решения Unibrix для бизнеса";
-const OPEN_LABEL = "Открыть демо";
+const START_TEXT =
+  "Unibrix — приложения, Telegram-боты и сайты для бизнеса. Запуск от 7 дней. Найдём решение под ваш бюджет и задачи.";
+const OPEN_LABEL = "Открыть Mini App";
 
 async function telegram(method: string, payload: Record<string, unknown>) {
   const token = getBotToken();

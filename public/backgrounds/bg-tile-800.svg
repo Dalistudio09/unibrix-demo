@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" fill="none">
+<g><path d="M50 0V800M0 50H800" stroke="#FFC400" stroke-opacity="0.05" stroke-width="1"/><path d="M150 0V800M0 150H800" stroke="#FFC400" stroke-opacity="0.1" stroke-width="1"/><path d="M250 0V800M0 250H800" stroke="#FFC400" stroke-opacity="0.05" stroke-width="1"/><path d="M350 0V800M0 350H800" stroke="#FFC400" stroke-opacity="0.05" stroke-width="1"/><path d="M450 0V800M0 450H800" stroke="#FFC400" stroke-opacity="0.05" stroke-width="1"/><path d="M550 0V800M0 550H800" stroke="#FFC400" stroke-opacity="0.1" stroke-width="1"/><path d="M650 0V800M0 650H800" stroke="#FFC400" stroke-opacity="0.05" stroke-width="1"/><path d="M750 0V800M0 750H800" stroke="#FFC400" stroke-opacity="0.05" stroke-width="1"/></g>
+<g stroke="#FFC400" stroke-linejoin="round" stroke-linecap="round">
+<path d="M0 200 H180 L230 250 H420 L470 200 H800" stroke-opacity="0.05" stroke-width="8"/><path d="M0 200 H180 L230 250 H420 L470 200 H800" stroke-opacity="0.12" stroke-width="3"/><path d="M0 200 H180 L230 250 H420 L470 200 H800" stroke-opacity="0.32" stroke-width="1.25"/>
+<path d="M600 0 V120 L650 170 V380 L600 430 V800" stroke-opacity="0.05" stroke-width="8"/><path d="M600 0 V120 L650 170 V380 L600 430 V800" stroke-opacity="0.12" stroke-width="3"/><path d="M600 0 V120 L650 170 V380 L600 430 V800" stroke-opacity="0.32" stroke-width="1.25"/>
+<path d="M0 600 H100 L150 650 H350 L400 600 H520 L570 650 H700 L750 600 H800" stroke-opacity="0.05" stroke-width="8"/><path d="M0 600 H100 L150 650 H350 L400 600 H520 L570 650 H700 L750 600 H800" stroke-opacity="0.12" stroke-width="3"/><path d="M0 600 H100 L150 650 H350 L400 600 H520 L570 650 H700 L750 600 H800" stroke-opacity="0.32" stroke-width="1.25"/>
+</g>
+<g stroke="#FFC400" stroke-opacity="0.45" stroke-width="1.25">
+<circle cx="230" cy="250" r="4"/><circle cx="470" cy="200" r="4"/><circle cx="650" cy="170" r="4"/><circle cx="650" cy="380" r="4"/><circle cx="150" cy="650" r="4"/><circle cx="400" cy="600" r="4"/><circle cx="570" cy="650" r="4"/><circle cx="180" cy="200" r="4"/>
+<rect x="330" y="120" width="8" height="8"/><rect x="90" y="400" width="8" height="8"/><rect x="700" y="520" width="8" height="8"/><rect x="450" y="720" width="8" height="8"/>
+</g>
+</svg>

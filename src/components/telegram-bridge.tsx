@@ -1,6 +1,6 @@
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
-import { readStartParam, SHOWCASE_HEADER, START_ROUTES } from "@/lib/telegram/sdk";
+import { applySafeAreaVars, readStartParam, SHOWCASE_HEADER, START_ROUTES } from "@/lib/telegram/sdk";
 
 export function TelegramBridge() {
   const navigate = useNavigate();
@@ -11,6 +11,11 @@ export function TelegramBridge() {
     const tg = window.Telegram?.WebApp;
     tg?.ready();
     tg?.expand();
+    applySafeAreaVars();
+    const onResize = () => applySafeAreaVars();
+    tg?.onEvent?.("viewportChanged", onResize);
+    tg?.onEvent?.("safeAreaChanged", onResize);
+    tg?.onEvent?.("contentSafeAreaChanged", onResize);
     if (redirected.current) return;
     redirected.current = true;
     const target = START_ROUTES[readStartParam()];
@@ -18,6 +23,11 @@ export function TelegramBridge() {
     if (target && (here === "/" || here === "")) {
       void navigate({ to: target });
     }
+    return () => {
+      tg?.offEvent?.("viewportChanged", onResize);
+      tg?.offEvent?.("safeAreaChanged", onResize);
+      tg?.offEvent?.("contentSafeAreaChanged", onResize);
+    };
   }, [navigate]);
 
   useEffect(() => {

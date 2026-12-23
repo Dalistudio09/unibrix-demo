@@ -5,7 +5,7 @@ import { join } from "node:path";
 const START_RE = /^\/start(?:@\w+)?(?:\s|$)/;
 const CAPTION = "Dent\nСтоматология";
 const BUTTON = "Записаться";
-export const DEFAULT_WEBAPP_URL = "https://dent.grok.me";
+export const DEFAULT_WEBAPP_URL = "";
 
 type TelegramMessage = {
   chat?: { id?: number; type?: string };

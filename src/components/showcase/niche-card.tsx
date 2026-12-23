@@ -17,11 +17,12 @@ function DemoLink({ id, children, className }: { id: NicheId; children: ReactNod
 
 export function NicheCard({ item }: { item: Niche }) {
   return (
-    <article className="rise-in overflow-hidden rounded-xl bg-surface shadow-card">
+    <article className="rise-in overflow-hidden rounded-2xl border border-line bg-paper-elevated shadow-card">
       <DemoLink id={item.id} className="block">
         <img src={item.photo} alt="" className="aspect-video w-full object-cover" />
         <div className="px-5 pt-4">
-          <h3 className="font-display text-2xl font-semibold leading-tight tracking-tight">
+          <p className="font-mono text-[13px] font-medium text-brand">{item.kindLabel}</p>
+          <h3 className="font-display mt-1 text-2xl font-bold leading-tight tracking-tight">
             {item.title}
           </h3>
           <p className="mt-1 text-base leading-relaxed text-muted">{item.line}</p>
@@ -32,9 +33,9 @@ export function NicheCard({ item }: { item: Niche }) {
         <Link
           to="/lead"
           search={{ niche: item.id }}
-          className="flex min-h-12 items-center justify-center text-sm font-semibold text-primary"
+          className="flex min-h-12 items-center justify-center text-sm font-semibold text-brand"
         >
-          Хочу такое
+          Обсудить проект
         </Link>
       </div>
     </article>
@@ -42,6 +43,13 @@ export function NicheCard({ item }: { item: Niche }) {
 }
 
 export function NicheList({ items }: { items: Niche[] }) {
+  if (items.length === 0) {
+    return (
+      <p className="rounded-2xl border border-line bg-paper-elevated p-5 text-sm text-muted">
+        В этом разделе пока нет демо.
+      </p>
+    );
+  }
   return (
     <div className="grid grid-cols-1 gap-4">
       {items.map((item) => (

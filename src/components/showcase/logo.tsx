@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 export function UnibrixMark({ className }: { className?: string }) {
   return (
     <img
-      src="/brand/mark.png"
+      src="/brand/mark.svg"
       alt=""
       draggable={false}
       className={cn("size-8 shrink-0 object-contain", className)}
@@ -14,10 +14,10 @@ export function UnibrixMark({ className }: { className?: string }) {
 export function UnibrixWordmark({ className }: { className?: string }) {
   return (
     <img
-      src="/brand/wordmark.png"
+      src="/brand/wordmark.svg"
       alt="unibrix"
       draggable={false}
-      className={cn("h-6 w-auto", className)}
+      className={cn("h-5 w-auto", className)}
     />
   );
 }

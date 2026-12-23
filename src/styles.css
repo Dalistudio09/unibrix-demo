@@ -10,8 +10,17 @@
 @import "./demos/riel/theme.css";
 
 @theme {
-  --font-display: "Unbounded", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Onest", "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Manrope", "Noto Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-brand: #ffc400;
+  --color-brand-deep: #e6b000;
+  --color-brand-soft: #2a2400;
+  --color-paper: #0a0a0a;
+  --color-paper-elevated: #161616;
+  --color-ink-muted: #b0b0b0;
+  --color-ink-subtle: #8a8a8a;
+  --color-on-brand: #0a0a0a;
   --color-bg: #f4f7fa;
   --color-bg-warm: #eef3f8;
   --color-surface: #ffffff;
@@ -103,11 +112,15 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  html {
+    color-scheme: dark;
+  }
+
   html,
   body {
     min-height: 100dvh;
-    background: #f4f7fa;
-    color: #202828;
+    background: #0a0a0a;
+    color: #f5f5f5;
     font-family: var(--font-sans);
   }
 
@@ -117,20 +130,85 @@
   }
 }
 
+.showcase {
+  --color-bg: #0a0a0a;
+  --color-bg-warm: #050505;
+  --color-surface: #161616;
+  --color-surface-2: #1c1c1c;
+  --color-ink: #f5f5f5;
+  --color-ink-fg: #0a0a0a;
+  --color-fg: #f5f5f5;
+  --color-muted: #b0b0b0;
+  --color-faint: #8a8a8a;
+  --color-line: #2a2a2a;
+  --color-tint: #2a2400;
+  --color-chip: #1c1c1c;
+  --color-primary: #ffc400;
+  --color-primary-fg: #0a0a0a;
+  --color-accent: #ffc400;
+  --color-accent-fg: #0a0a0a;
+  --color-success: #3dbe7a;
+  --color-danger: #ff8b7a;
+  --color-destructive: #ff8b7a;
+  --color-border: #2a2a2a;
+  --shadow-card: 0 0 0 1px #2a2a2a, 0 12px 32px #00000047;
+  --shadow-card-hover: 0 0 0 1px #ffc400, 0 16px 40px rgba(255, 196, 0, 0.12);
+  --shadow-nav: 0 -1px 0 #2a2a2a, 0 -8px 24px #00000066;
+  background-color: #0a0a0a;
+  color: #f5f5f5;
+  color-scheme: dark;
+}
+
+.showcase-bg {
+  background-color: #0a0a0a;
+  background-image: url("/backgrounds/bg-tile-800.svg");
+  background-repeat: repeat;
+  background-size: 560px 560px;
+}
+
+.hero-bg {
+  background-color: #0a0a0a;
+  background-image: url("/backgrounds/bg-hero-mobile.webp");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: cover;
+}
+
+.hero-mark {
+  display: flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.7rem;
+  background: #1c1700;
+  color: #ffc400;
+  box-shadow:
+    0 0 0 1px rgba(255, 196, 0, 0.38),
+    0 0 16px rgba(255, 196, 0, 0.22);
+}
+
+.hero-mark svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
 .field {
   height: 3rem;
   width: 100%;
-  border-radius: 0.5rem;
-  background: #fff;
+  border-radius: 0.75rem;
+  border: 1px solid #2a2a2a;
+  background: #161616;
   padding-inline: 1rem;
   font-size: 16px;
-  color: #202828;
-  box-shadow: var(--shadow-card);
+  color: #f5f5f5;
   outline: none;
 }
 
 .field:focus-visible {
-  box-shadow: 0 0 0 2px rgb(0 144 248 / 0.35);
+  border-color: #ffc400;
+  box-shadow: 0 0 0 3px rgb(255 196 0 / 0.35);
 }
 
 .field:disabled {
@@ -145,19 +223,19 @@
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0.55rem 1rem;
-  background: #ffffff;
-  color: #0090f8;
+  padding: max(0.55rem, env(safe-area-inset-top)) 1rem 0.55rem;
+  background: #0a0a0a;
+  color: #ffc400;
   font-family: Manrope, ui-sans-serif, system-ui, sans-serif;
   font-size: 0.9rem;
   font-weight: 700;
   text-align: center;
   text-decoration: none;
-  border-bottom: 1px solid #e3e8ee;
+  border-bottom: 1px solid #2a2a2a;
 }
 
 .unibrix-cta:hover {
-  background: #e7f4fe;
+  background: #161616;
 }
 
 @keyframes rise-in {

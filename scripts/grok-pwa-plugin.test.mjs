@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,7 +17,6 @@ import {
   snapshotOgIdentity,
   stripInstallParams,
 } from "./grok-pwa-shared.mjs";
-import { renderInstallPage } from "./grok-pwa-plugin.mjs";
 
 const TEMPLATE_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -459,18 +458,8 @@ test("rejects hosts that are not plain slugs", () => {
   assert.equal(appNameFromHost('"><img src=x onerror=1>.grok.me'), "Grok App");
 });
 
-test("renders install page markup", () => {
-  const html = renderInstallPage("wild-race.grok.me", "/?install=1&platform=ios");
-  assert.match(html, /Add Wild Race to your/);
-  assert.match(html, /\/__grok\/install\/styles\.css/);
-  assert.match(html, /href="\/"/);
-  assert.equal(html.includes("{{APP_NAME}}"), false);
-  assert.equal(html.includes("{{APP_URL}}"), false);
-});
-
-test("escapes host-derived values in the install page", () => {
-  const html = renderInstallPage("<script>alert(1)</script>", "/?install=1&platform=ios");
-  assert.equal(html.includes("<script>alert(1)</script>"), false);
+test("install tutorial page is not shipped", () => {
+  assert.equal(existsSync(join(TEMPLATE_ROOT, "scripts/install-page.html")), false);
 });
 
 test("renders the manifest with the per-app name", () => {
@@ -483,19 +472,19 @@ test("renders the manifest with the per-app name", () => {
 // Tripwires: the deployed-app path only works if Nitro scans server/ — an
 // accidental edit that drops serverDir or the middleware file would otherwise
 // fail silently (published apps would just render the app for ?install=1).
-test("vite config keeps the nitro serverDir wiring", () => {
+test("vite config does not inject the builder PWA chrome", () => {
   const viteConfig = readFileSync(join(TEMPLATE_ROOT, "vite.config.ts"), "utf8");
-  assert.match(viteConfig, /serverDir:\s*"\.\/server"/);
-  assert.match(viteConfig, /grokPwaPlugin\(\)/);
+  assert.doesNotMatch(viteConfig, /grokPwaPlugin\(\)/);
+  assert.doesNotMatch(viteConfig, /serverDir:\s*"\.\/server"/);
 });
 
-test("nitro middleware and its bundled assets exist", () => {
-  const middleware = readFileSync(join(TEMPLATE_ROOT, "server/middleware/grok-pwa.ts"), "utf8");
-  assert.match(middleware, /install-page\.html\?raw/);
-  assert.match(middleware, /virtual:grok-og-identity/);
-  readFileSync(join(TEMPLATE_ROOT, "scripts/install-page.html"));
-  readFileSync(join(TEMPLATE_ROOT, "public/__grok/icon-180.png"));
-  readFileSync(join(TEMPLATE_ROOT, "public/__grok/install/styles.css"));
+test("unibrix manifest and icons replace the builder PWA files", () => {
+  const manifest = JSON.parse(readFileSync(join(TEMPLATE_ROOT, "public/site.webmanifest"), "utf8"));
+  assert.equal(manifest.name, "Unibrix");
+  assert.equal(manifest.theme_color, "#0A0A0A");
+  readFileSync(join(TEMPLATE_ROOT, "public/favicon.svg"));
+  readFileSync(join(TEMPLATE_ROOT, "public/apple-touch-icon.png"));
+  readFileSync(join(TEMPLATE_ROOT, "public/icon-512.png"));
 });
 
 test("vite plugin bakes og identity as a virtual module", () => {

@@ -7,10 +7,10 @@ import { cn } from "@/lib/utils";
 
 export function ShowcaseShell({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-dvh bg-bg text-fg">
+    <div className="showcase showcase-bg min-h-dvh text-fg">
       <header
-        className="sticky top-0 z-30 border-b border-line/70 bg-bg/90 backdrop-blur-md"
-        style={{ paddingTop: "max(10px, env(safe-area-inset-top))" }}
+        className="sticky top-0 z-30 border-b border-line bg-paper/90 backdrop-blur-md"
+        style={{ paddingTop: "max(10px, env(safe-area-inset-top), var(--tg-safe-top, 0px))" }}
       >
         <div className="mx-auto flex w-full max-w-lg items-center justify-between gap-3 px-4">
           <Link to="/" className="flex min-h-12 items-center py-1" aria-label="Unibrix — на главную">
@@ -20,7 +20,7 @@ export function ShowcaseShell({ children }: { children: ReactNode }) {
             href={site.telegram}
             target="_blank"
             rel="noreferrer"
-            className="rounded-md px-2 py-2 text-sm font-medium text-primary"
+            className="rounded-md px-2 py-2 text-sm font-medium text-brand"
           >
             {site.telegramHandle}
           </a>
@@ -59,8 +59,10 @@ function BottomNav() {
 
   return (
     <nav
-      className="fixed bottom-0 left-1/2 z-40 w-full max-w-lg -translate-x-1/2 border-t border-line/80 bg-surface/95 shadow-nav backdrop-blur-md"
-      style={{ paddingBottom: "max(10px, env(safe-area-inset-bottom))" }}
+      className="fixed bottom-0 left-1/2 z-40 w-full max-w-lg -translate-x-1/2 border-t border-line bg-paper-elevated/95 shadow-nav backdrop-blur-md"
+      style={{
+        paddingBottom: "max(10px, env(safe-area-inset-bottom), var(--tg-safe-bottom, 0px))",
+      }}
     >
       <ul className="grid grid-cols-4 px-2 pt-1">
         {items.map((item) => {
@@ -71,14 +73,14 @@ function BottomNav() {
                 to={item.to}
                 className={cn(
                   "flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-1.5 text-xs font-medium",
-                  active ? "text-fg" : "text-muted",
+                  active ? "text-brand" : "text-muted",
                 )}
               >
                 {item.icon === "mark" ? (
                   <UnibrixMark className={cn("size-6", active ? "opacity-100" : "opacity-75")} />
                 ) : (
                   <item.icon
-                    className={cn("size-5", active ? "text-primary" : "text-muted")}
+                    className={cn("size-5", active ? "text-brand" : "text-muted")}
                     strokeWidth={active ? 2.4 : 1.8}
                     aria-hidden
                   />
@@ -90,5 +92,23 @@ function BottomNav() {
         })}
       </ul>
     </nav>
+  );
+}
+
+export function ShowcaseStatus({
+  title,
+  text,
+  action,
+}: {
+  title: string;
+  text?: string;
+  action?: ReactNode;
+}) {
+  return (
+    <div className="rounded-2xl border border-line bg-paper-elevated p-6 text-center">
+      <h1 className="font-display text-2xl font-bold tracking-tight">{title}</h1>
+      {text ? <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p> : null}
+      {action ? <div className="mt-6">{action}</div> : null}
+    </div>
   );
 }
