@@ -11,7 +11,7 @@ import {
   Store,
   Timer,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/showcase/button";
 import {
   contacts,
@@ -30,6 +30,7 @@ import {
   why,
   type Price,
 } from "@/content/site";
+import { isTelegramMiniApp } from "@/lib/telegram/runtime";
 import { cn } from "@/lib/utils";
 
 const heroLineIcons = [Smartphone, Send, Globe, ShoppingCart, Megaphone];
@@ -82,6 +83,7 @@ export function HomePage() {
             </li>
           ))}
         </ul>
+        <div className="hero-grid" aria-hidden />
       </section>
 
       <section className="space-y-3">
@@ -106,7 +108,7 @@ export function HomePage() {
 
       <section className="rounded-2xl border border-line bg-paper-elevated p-5">
         <h2 className="font-display text-2xl font-bold tracking-tight">{liveDemo.title}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted">{liveDemo.body}</p>
+        <LiveDemoBody />
         <Button className="mt-4" asChild>
           <Link to="/demo">{hero.secondaryCta}</Link>
         </Button>
@@ -221,6 +223,15 @@ export function HomePage() {
       </section>
     </div>
   );
+}
+
+export function LiveDemoBody({ className }: { className?: string }) {
+  const [inTelegram, setInTelegram] = useState(true);
+  useEffect(() => {
+    setInTelegram(isTelegramMiniApp());
+  }, []);
+  if (inTelegram) return null;
+  return <p className={className ?? "mt-2 text-sm leading-relaxed text-muted"}>{liveDemo.body}</p>;
 }
 
 function FaqBlock() {

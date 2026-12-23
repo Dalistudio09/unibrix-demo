@@ -1,5 +1,4 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
-import { AuthProvider } from "@/lib/auth/provider";
 import { TelegramBridge } from "@/components/telegram-bridge";
 import appCss from "../styles.css?url";
 
@@ -48,9 +47,7 @@ function RootDocument() {
       </head>
       <body className="antialiased">
         <TelegramBridge />
-        <AuthProvider>
-          <Outlet />
-        </AuthProvider>
+        <Outlet />
         <Scripts />
       </body>
     </html>

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { LiveDemoBody } from "@/components/showcase/home";
 import { NicheList } from "@/components/showcase/niche-card";
 import { ShowcaseShell } from "@/components/showcase/shell";
 import { categories, liveDemo, nichesByCategory } from "@/content/site";
@@ -15,7 +16,7 @@ function DemoPage() {
           <h1 className="font-display text-3xl font-bold leading-tight tracking-tight">
             {liveDemo.title}
           </h1>
-          <p className="mt-2 text-base leading-relaxed text-muted">{liveDemo.body}</p>
+          <LiveDemoBody className="mt-2 text-base leading-relaxed text-muted" />
         </header>
         {categories.map((category) => (
           <section key={category.id} className="space-y-3">

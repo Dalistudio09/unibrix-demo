@@ -12,4 +12,5 @@ pglite.data
 .pglite
 .DS_Store
 *.tsbuildinfo
+.app-work
 .grok

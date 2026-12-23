@@ -4,7 +4,7 @@ import { contacts } from "@/content/site";
 
 export function AppErrorComponent({ error }: ErrorComponentProps) {
   return (
-    <main className="showcase flex min-h-dvh flex-col items-center justify-center gap-3 bg-paper px-6 text-center text-fg">
+    <main className="showcase showcase-bg flex min-h-dvh flex-col items-center justify-center gap-3 px-6 text-center text-fg">
       <span className="text-danger" aria-hidden="true">
         <TriangleAlert className="size-10" strokeWidth={2} />
       </span>
